@@ -1,23 +1,37 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ÆTHER · Headphone study</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ÆTHER · Pulse study</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:24px 19px 60px;max-width:500px;color:#f5f5ff;background:radial-gradient(ellipse 100% 530px at 56% 0,#28234d,#0b0c19);min-height:100vh;font:16px/1.45 system-ui;color-scheme:dark}header,nav{display:flex;justify-content:space-between;align-items:center;gap:8px}header{letter-spacing:4px;font-weight:600}small{font:600 11px system-ui;letter-spacing:2px;color:#93e6db}h1{font:normal 38px Georgia;margin:18px 0 6px}p{color:#c2c2d9;margin:10px 0 18px}button,select,textarea{width:100%;padding:13px;border-radius:16px;border:1px solid #515170;background:#22223d;font:inherit;color:inherit;margin:5px 0;touch-action:manipulation}button{cursor:pointer;font-weight:550;min-height:50px}button:disabled{opacity:.55}button:active{transform:scale(.99)}.primary{background:#c4baff;color:#12112b;border:0;padding:17px}.plain{border:none;background:transparent;color:#ccc8ff}canvas{display:block;width:100%;max-height:205px}details{margin:15px 0}summary{cursor:pointer;padding:8px 0}progress{width:100%;accent-color:#92e8d4}fieldset{border:0;margin:12px 0;padding:0}legend{margin:0 0 6px;font-weight:600}input[type=radio]{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}label{flex:1;position:relative;min-width:0}fieldset{min-width:0}fieldset nav{gap:4px}fieldset label span{font-size:clamp(13px,3.9vw,16px)}label span{display:block;text-align:center;border-radius:13px;border:1px solid #525171;padding:13px 2px;background:#202039}input:checked+span{background:#99eadc;color:#141732}input:focus-visible+span{outline:3px solid white}#message{color:#ffe3a4}#clock{font-size:30px;font-variant-numeric:tabular-nums}#stop{color:#ffb7bf}textarea{resize:vertical}#result{font-size:16px}[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:auto;padding:24px 19px 60px;max-width:500px;color:#f5f5ff;background:radial-gradient(ellipse 100% 530px at 56% 0,#28234d,#0b0c19);min-height:100vh;font:16px/1.45 system-ui;color-scheme:dark}header,nav{display:flex;justify-content:space-between;align-items:center;gap:8px}header{letter-spacing:4px;font-weight:600}small{font:600 11px system-ui;letter-spacing:2px;color:#93e6db}h1{font:normal 38px Georgia;margin:18px 0 6px}p{color:#c2c2d9;margin:10px 0 18px}button,select,textarea{width:100%;padding:13px;border-radius:16px;border:1px solid #515170;background:#22223d;font:inherit;color:inherit;margin:5px 0;touch-action:manipulation}button{cursor:pointer;font-weight:550;min-height:50px}button:disabled{opacity:.55}button:active{transform:scale(.99)}.primary{background:#c4baff;color:#12112b;border:0;padding:17px}.plain{border:none;background:transparent;color:#ccc8ff}canvas{display:block;width:100%;max-height:205px}details{margin:15px 0}summary{cursor:pointer;padding:8px 0}progress{width:100%;accent-color:#92e8d4}fieldset{border:0;margin:12px 0;padding:0}legend{margin:0 0 6px;font-weight:600}input[type=radio]{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}label{flex:1;position:relative;min-width:0}fieldset{min-width:0}fieldset nav{gap:4px}fieldset label span{overflow-wrap:anywhere}fieldset label span{font-size:clamp(13px,3.9vw,16px)}label span{display:block;text-align:center;border-radius:13px;border:1px solid #525171;padding:13px 2px;background:#202039}input:checked+span{background:#99eadc;color:#141732}input:focus-visible+span{outline:3px solid white}#message{color:#ffe3a4}#clock{font-size:30px;font-variant-numeric:tabular-nums}#stop{color:#ffb7bf}textarea{resize:vertical}#result{font-size:16px}[hidden]{display:none!important}
+
+body{background:radial-gradient(ellipse 445px 490px at 50% 0,#25214b,#0a0b17);padding-bottom:42px}
+#home p{margin:8px 0 14px}#home canvas{max-height:172px}
+#home h1{font-size:clamp(30px,9vw,40px);margin-top:10px;letter-spacing:-1px}
+#library{display:grid;grid-template-columns:1fr 1fr;gap:7px}#library button{margin:0}
+#live h1{font-size:28px}
+#live p{margin:12px 0 5px}#live #stop{position:sticky;bottom:8px;background:#421f34;border-color:#89465b;box-shadow:0 8px 20px #0a0b17}
+details{margin:8px 0}summary{padding:12px 0}fieldset{margin-bottom:18px}
+:focus-visible{outline:3px solid #95f8e2;outline-offset:3px}#message{position:relative}
+@media(max-height:660px){#home canvas{max-height:115px}#live p{font-size:15px}#live h1{margin-top:5px}}
 </style>
-<header>ÆTHER <small>PROTO 03</small></header>
+<header>ÆTHER <small>PROTO 04</small></header>
 <section id=home>
 <canvas width=880 height=386 aria-hidden=true></canvas>
 <small>HEADPHONE STUDY　 /　 90 SEC</small>
-<h1>What do you feel?</h1>
-<p>Listen to one random track, then share a few quick ratings. Feeling nothing is a valid result.</p>
-<button id=play class=primary>▶　Start listening</button>
+<h1>What do you notice?</h1>
+<p>Listen to one track. Tap when you hear a pulse or feel your body move. It’s fine to feel neither.</p>
+<p style="font-size:16px;color:#9de7da">Stay seated. Use stereo headphones at low volume. Keep the screen on. Stop for discomfort or dizziness.</p>
+<button hidden id=linked></button><button id=play class=primary>▶　Start a random trial</button>
+<div id=trialNote role=status style="color:#ffe5a6"></div><details id=choose><summary>Choose a specific track</summary><p>Your report will say you picked the track.</p><div id=library></div></details>
 <button class=plain id=external>Already listened? Rate a track</button>
 <details><summary>Check your headphones</summary><p>You should hear each sound only on the selected side.</p><nav><button id=left>Left ear</button><button id=right>Right ear</button></nav></details>
-<p>Stay seated. Use stereo headphones at low volume. Stop if uncomfortable or dizzy. Keep this screen open.</p>
-<p>Your answers stay on this page until you choose where to share them.</p></section>
+
+<p>No login needed to listen. Nothing is submitted automatically.</p></section>
 <section hidden id=live><h1>Listening</h1><div id=clock>0 / 90 s</div><progress id=bar max=90 value=0></progress>
-<p>Tap once if you feel your own body move while still. Sound moving around you alone doesn’t count.</p>
-<button id=tap class=primary>I feel myself moving</button>
-<p>If the feeling reaches moderate strength (4 out of 10), tap below too. Otherwise just listen.</p>
-<button id=strong>It feels moderate or stronger</button><button id=stop>Stop now</button></section>
+<p>Tap only for what you notice. If nothing happens, let the trial finish.</p>
+<button id=pulse class=primary>I hear a pulse</button>
+<p>Count body movement only if you feel yourself moving while still.</p>
+<button id=tap>I feel myself moving</button>
+<p>When body movement reaches 4/10, tap below.</p>
+<button id=strong>Movement reaches 4/10</button><button id=stop>■　Stop now</button></section>
 <form hidden id=form><h1>How did it feel?</h1>
 <div id=pick hidden><label>Which track?<select id=track></select></label></div>
 <p id=reason></p>
@@ -31,8 +45,33 @@
 <details><summary>Send to GitHub · Public</summary><p>Public issue. Sign in to GitHub to submit. Anyone can read your GitHub username, comments, ratings and discomfort response. Use Share feedback for a private message. Remove personal details first. Opening the draft puts the report in the GitHub URL and browser history. Review and submit on GitHub.</p><label><input type=checkbox id=consent> I understand this report will be public.</label><button id=github disabled>Open public issue draft ↗</button></details><nav><button id=edit>Edit ratings</button><button id=again>Finish</button></nav></section>
 <p role=status id=message></p>
 <script>
-const $=id=>document.getElementById(id),names=['Glass','Halo','Drift','Meridian'],rate=24000,N=rate*90;
+const $=id=>document.getElementById(id),rate=24000,N=rate*90;
+const names=['Slate','Reed','Velvet','Vale','Lumen','Quartz','Prism','Meridian'];
+// Index 0 is the steady control. Each rate then has a split pair and a physical envelope.
+// Index 7 replays the unmodified Proto #3 Meridian generator.
 function render(k){
+ if(!Number.isInteger(k)||k<0||k>=names.length)throw Error('Unknown track');
+ if(k===7)return reference(3);
+ const l=new Float32Array(N),r=new Float32Array(N);
+ const hz=[0,3,3,6,6,40,40][k],gap=k%2?hz:0,depth=(hz && !gap) ? 0.75 : 0;
+ const norm=Math.sqrt(1+depth*depth/2);
+ const {sin,cos,PI}=Math;
+ let seed=4492,x=0,y=0,power=0;
+ function noise(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1}
+ for(let i=0;i<N;i++){
+  const t=i/rate,w=2*PI*t,fade=sin(PI/2*Math.min(1,t/2,(90-t)/3))**2;
+  // Identical filtered background across conditions. No pan, moving delay or modulated noise.
+  x+=.09*(noise()-x);y+=.09*(noise()-y);
+  const env=(1-depth*cos(hz*w))/norm;
+  let L=l[i]=fade*(.044*env*sin((250-gap/2)*w)+.074*x);
+  let R=r[i]=fade*(.044*env*sin((250+gap/2)*w)+.074*y);
+  power+=L*L+R*R;
+ }
+ const gain=10**(-30/20)/Math.sqrt(power/(2*N));
+ for(let i=0;i<N;i++){l[i]*=gain;r[i]*=gain}
+ return [l,r]
+}
+function reference(k){
  const l=new Float32Array(N),r=new Float32Array(N);
  let seed=3182,a=0,b=0,c=0,x=0,y=0,power=0;
  function noise(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1}
@@ -50,39 +89,61 @@ function render(k){
  for(let i=0;i<N;i++){l[i]*=gain;r[i]*=gain}return [l,r]
 }
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
-for(let j=0;j<94;j++){ctx.beginPath();ctx.strokeStyle='hsla('+(160+j*1.35)+',95%,78%,.46)';for(let i=0;i<=360;i++){let q=i*Math.PI/180,d=1+.115*Math.cos(3*q+j*.049),x=440+(190+j*1.35)*d*Math.cos(q),y=194+(158-j*.5)*d*Math.sin(q+j*.011);ctx.lineTo(x,y)}ctx.stroke()}
-let ac,src,start,timer,first,second,heard,mode,idx,checkSource,rest=0;
-const groups=[['Body movement','None','Mild','Clear','Strong'],['Audible pulse','None','Mild','Clear','Strong'],['Sense of floating','None','Mild','Clear','Strong'],['Any discomfort?','No','Yes'],['Listening setup','Wired','Wireless','Speaker','Other']];
+for(let j=0;j<75;j++){
+ ctx.beginPath();ctx.strokeStyle='hsla('+(164+j*1.5)+',92%,76%,.62)';ctx.lineWidth=1.5;
+ for(let i=0;i<=880;i+=2){
+   const x=(i-440)/440,u=j/74,f=Math.cos(Math.PI*x/2)**2;
+   const y=192+f*(117*Math.sin(x*8.5+u*4.65)+45*Math.cos(14*x-u*3.8))+13*(2*u-1);
+   ctx.lineTo(i,y);
+ }
+ ctx.stroke()
+}
+let ac,src,gate,start,timer,first,second,heard,mode,idx,checkSource,rest=0,pulseAt,chosen,busy=false,played=0;
+const groups=[['Body movement','None','Mild','Clear','Strong'],['Audible pulse','None','Mild','Clear','Strong'],['Sense of floating','None','Mild','Clear','Strong'],['Any discomfort?','No','Yes'],['Listening setup','Wired','Wireless','Speaker','Other'],['Sound texture','Smooth','Mixed','Rough'],['Perceived volume','Quiet','OK','Too loud'],['Any interruption?','No','Yes']];
 groups.forEach(([title,...opts],i)=>{$('questions').insertAdjacentHTML('beforeend','<fieldset><legend>'+title+'</legend><nav>'+opts.map(v=>'<label><input required type=radio name=q'+i+' value="'+v+'"><span>'+v+'</span></label>').join('')+'</nav></fieldset>')});
-for(let [p,items] of [[3,names],[2,['Orbit','Surge','Parallax','Crosscurrent']],[1,['Still','Anchor','Mist','Tide','Orbit','Zero Gravity']]])for(let n of items)$('track').add(new Option('P'+p+' · '+n));
+for(let [p,items] of [[4,names],[3,['Glass','Halo','Drift','Meridian']],[2,['Orbit','Surge','Parallax','Crosscurrent']],[1,['Still','Anchor','Mist','Tide','Orbit','Zero Gravity']]])for(let n of items)$('track').add(new Option('P'+p+' · '+n));
 $('track').insertBefore(new Option('Select track',''),$('track').firstChild);$('track').selectedIndex=0;
 function show(id){for(let e of ['home','live','form','review'])$(e).hidden=e!==id;$('message').textContent='';window.scrollTo(0,0)}
 async function audio(){ac??=new AudioContext();await ac.resume();if(checkSource){checkSource.stop();checkSource=null}}
-for(let i of [0,1])$(i?'right':'left').onclick=async()=>{await audio();let b=ac.createBuffer(2,rate,rate),a=b.getChannelData(i);for(let j=0;j<rate;j++)a[j]=.035*Math.sin(600*Math.PI*j/rate)*Math.sin(Math.PI*j/rate)**2;checkSource=ac.createBufferSource();checkSource.buffer=b;checkSource.connect(ac.destination);checkSource.start()};
+for(let i of [0,1])$(i?'right':'left').onclick=async()=>{if(busy||src||rest===Infinity)return;try{await audio();if(busy||src||$('home').hidden)return;let b=ac.createBuffer(2,rate,rate),a=b.getChannelData(i);for(let j=0;j<rate;j++)a[j]=.035*Math.sin(600*Math.PI*j/rate)*Math.sin(Math.PI*j/rate)**2;checkSource=ac.createBufferSource();checkSource.buffer=b;checkSource.connect(ac.destination);checkSource.start()}catch{$('message').textContent='Could not play audio. Try a different browser.'}};
 const time=()=>Math.min(90,Math.max(0,ac.currentTime-start)),stamp=()=>time().toFixed(1);
 function finish(why){
- if(!src)return;heard=why==='Complete'?'90':stamp();mode=why;clearInterval(timer);src.onended=null;src.stop();src.disconnect();src=null;rest=Date.now()+60000;
- $('reason').textContent=why+' · '+heard+' seconds heard. Rate the strongest feeling you had.';$('track').required=false;$('rough').hidden=$('pick').hidden=true;show('form')
+ if(!src)return;heard=why==='Complete'?'90':stamp();mode=why;clearInterval(timer);src.onended=null;const old=src,out=gate;src=null;if(why==='Complete'){old.disconnect();out.disconnect()}else{out.gain.setValueAtTime(1,ac.currentTime);out.gain.linearRampToValueAtTime(0,ac.currentTime+.02);old.stop(ac.currentTime+.025);setTimeout(()=>{old.disconnect();out.disconnect()},90)}rest=Date.now()+60000;
+ $('reason').textContent=why+' · '+heard+' seconds played. Rate the strongest feeling you had.';$('track').required=false;$('rough').hidden=$('pick').hidden=true;show('form')
 }
-$('play').onclick=async()=>{
- if(Date.now()<rest){$('message').textContent='Rest for '+Math.ceil((rest-Date.now())/1000)+' more seconds. Continue only when comfortable.';return}
- $('play').disabled=true;
- try{await audio();idx=Math.floor(Math.random()*4);let buf=ac.createBuffer(2,N,rate);render(idx).forEach((a,i)=>buf.copyToChannel(a,i));
- first=second=null;$('tap').textContent='I feel myself moving';$('strong').textContent='It feels moderate or stronger';$('tap').disabled=$('strong').disabled=false;
- src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.onended=()=>finish('Complete');start=ac.currentTime;src.start();show('live');
+function trialMessage(msg){$('trialNote').textContent=msg}
+function enableHome(on){for(let el of $('home').querySelectorAll('button'))el.disabled=!on}
+$('play').onclick=()=>startTrial(null);
+names.forEach((name,i)=>{const el=document.createElement('button');el.type='button';el.textContent=name;el.onclick=()=>startTrial(i);$('library').append(el)});
+const requested=names.findIndex(n=>n.toLowerCase()===location.hash.slice(1).toLowerCase());
+if(requested>=0){
+ const target=$('linked');target.hidden=false;target.className='primary';target.textContent='▶　Play '+names[requested];
+ target.onclick=()=>startTrial(requested);$('play').className='plain';
+}
+async function startTrial(pick){
+ if(busy||src||rest===Infinity)return;
+ if(Date.now()<rest){$('trialNote').scrollIntoView({block:'center'});trialMessage('Rest for '+Math.ceil((rest-Date.now())/1000)+' more seconds. Continue only when comfortable.');return}
+ busy=true;enableHome(false);trialMessage('Preparing stereo audio…');
+ try{await audio();if(document.hidden)throw Error('hidden');chosen=pick!==null;idx=chosen?pick:Math.floor(Math.random()*names.length);let buf=ac.createBuffer(2,N,rate);render(idx).forEach((a,i)=>buf.copyToChannel(a,i));
+ first=second=pulseAt=null;$('pulse').disabled=false;$('pulse').textContent='I hear a pulse';$('tap').textContent='I feel myself moving';$('strong').textContent='Movement reaches 4/10';$('tap').disabled=$('strong').disabled=false;
+ src=ac.createBufferSource();src.buffer=buf;gate=ac.createGain();src.connect(gate);gate.connect(ac.destination);src.onended=()=>finish('Complete');start=ac.currentTime;src.start();played++;show('live');trialMessage('');
  function tick(){$('clock').textContent=Math.floor(time())+' / 90 s';$('bar').value=time()}tick();timer=setInterval(tick,200)
- }catch(e){$('message').textContent='Audio unavailable. Open this link in Safari or Chrome.'}finally{$('play').disabled=false}
+ }catch(e){if(src){src.onended=null;src.disconnect();src=null}trialMessage('Could not start. Keep this page open in Safari or Chrome and retry.')}finally{busy=false;enableHome(true)}
 };
+$('pulse').onclick=()=>{pulseAt=stamp();$('pulse').disabled=true;$('pulse').textContent='Pulse recorded'};
 $('tap').onclick=()=>{first=stamp();$('tap').disabled=true;$('tap').textContent='First movement recorded'};
 $('strong').onclick=()=>{if(first===null)$('tap').click();second=stamp();$('strong').disabled=true;$('strong').textContent='Moderate movement recorded'};
 $('stop').onclick=()=>finish('Stopped early');
+window.addEventListener('pagehide',()=>{if(src)finish('Interrupted')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&src)finish('Interrupted')});
 $('external').onclick=()=>{mode='Manual';$('track').required=true;$('rough').hidden=$('pick').hidden=false;$('reason').textContent='Estimates are fine. Choose the track you heard.';show('form')};
 $('form').onsubmit=e=>{
  e.preventDefault();let data=new FormData($('form')),v=groups.map((_,i)=>data.get('q'+i)),manual=mode==='Manual';
- let rows=['ÆTHER • '+(manual?$('track').value:'P3 · '+names[idx]),manual?'Manual • estimated onset: '+$('estimate').value:mode+' • '+heard+'s heard\nFirst movement: '+(first===null?'no tap':first+'s')+' • 4/10: '+(second===null?'no tap':second+'s'),'Movement: '+v[0]+' • Pulse: '+v[1]+' • Floating: '+v[2],'Discomfort: '+v[3]+' • '+v[4],$('notes').value.trim()];
+ const id=(idx===7?'Meridian (P3 replay)':names[idx]);
+ let rows=['ÆTHER • '+(manual?$('track').value:'P4 · '+id),manual?'Manual • estimated onset: '+$('estimate').value:(chosen?'Named':'Random')+' • Trial '+played+' • '+mode+' • '+heard+'s played\nPulse: '+(pulseAt===null?'no tap':pulseAt+'s')+' • First movement: '+(first===null?'no tap':first+'s')+' • 4/10: '+(second===null?'no tap':second+'s'),'Movement: '+v[0]+' • Pulse: '+v[1]+' • Floating: '+v[2],'Discomfort: '+v[3]+' • '+v[4]+' • Texture: '+v[5]+' • Level: '+v[6]+' • Interrupted: '+v[7],$('notes').value.trim()];
  if(!manual&&((first===null)!==(v[0]==='None')))rows.push('Check movement rating against tap');
- if(v[3]==='Yes'){rest=Infinity;rows.push('Session ended for discomfort')}
+ if(!manual&&((pulseAt===null)!==(v[1]==='None')))rows.push('Check pulse rating against tap');
+ if(v[3]==='Yes'||v[6]==='Too loud'){rest=Infinity;rows.push('Session ended for comfort')}
  $('result').value=rows.filter(Boolean).join('\n');document.querySelector('#review details').open=false;$('consent').checked=false;$('github').disabled=true;show('review');if(rest===Infinity)$('message').textContent='Stop listening and rest. Do not repeat today.'
 };
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').value);$('message').textContent='Copied. Paste into your conversation.'}catch{$('result').select();$('message').textContent='Select the text above and choose Copy.'}};
@@ -90,6 +151,7 @@ $('share').onclick=async()=>{if(!navigator.share)return $('copy').click();try{aw
 if(!navigator.share){$('share').hidden=true;$('copy').className='primary'}
 function openIssue(){
  const report=$('result').value;
+ if(!$('consent').checked)return;
  const url=new URL('https://github.com/luvwrld999/aether-listen/issues/new');
  url.searchParams.set('title','[Listening] '+report.split('\n')[0].slice(0,70));
  url.searchParams.set('body','~~~text\n'+report.replaceAll('~','∼')+'\n~~~');
@@ -97,5 +159,5 @@ function openIssue(){
 }
 $('consent').onchange=()=>{$('github').disabled=!$('consent').checked};$('github').onclick=openIssue;
 $('edit').onclick=()=>show('form');
-$('again').onclick=()=>{$('form').reset();$('track').selectedIndex=0;$('result').value='';show('home');if(rest===Infinity){$('play').disabled=true;$('left').disabled=$('right').disabled=true;$('message').textContent='Session ended. Please rest.'}};
+$('again').onclick=()=>{$('form').reset();$('track').selectedIndex=0;$('result').value='';show('home');$('choose').open=false;if(rest===Infinity){enableHome(false);$('external').disabled=false;trialMessage('Session ended. Please rest.')}else if(rest>Date.now())trialMessage('Rest at least a minute between trials.')};
 </script></html>
