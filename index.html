@@ -28,7 +28,7 @@
 <section hidden id=review><h1>Ready to share</h1><p>Choose the person who sent you the test. No answers are sent automatically.</p>
 <textarea readonly rows=9 id=result aria-label="Feedback preview"></textarea>
 <button id=share class=primary>Share feedback</button><button id=copy>Copy text</button>
-<details><summary>Send to GitHub</summary><p>Private issue. You need access to the private ÆTHER repository. Anyone with repository access can read the report and see your GitHub username. Otherwise use Share feedback instead. Remove personal details first. Opening the draft puts the report in the GitHub URL and browser history. Review and submit on GitHub.</p><button id=github>Open private issue draft ↗</button></details><nav><button id=edit>Edit ratings</button><button id=again>Finish</button></nav></section>
+<details><summary>Send to GitHub · Public</summary><p>Public issue. Sign in to GitHub to submit. Anyone can read your GitHub username, comments, ratings and discomfort response. Use Share feedback for a private message. Remove personal details first. Opening the draft puts the report in the GitHub URL and browser history. Review and submit on GitHub.</p><label><input type=checkbox id=consent> I understand this report will be public.</label><button id=github disabled>Open public issue draft ↗</button></details><nav><button id=edit>Edit ratings</button><button id=again>Finish</button></nav></section>
 <p role=status id=message></p>
 <script>
 const $=id=>document.getElementById(id),names=['Glass','Halo','Drift','Meridian'],rate=24000,N=rate*90;
@@ -83,19 +83,19 @@ $('form').onsubmit=e=>{
  let rows=['ÆTHER • '+(manual?$('track').value:'P3 · '+names[idx]),manual?'Manual • estimated onset: '+$('estimate').value:mode+' • '+heard+'s heard\nFirst movement: '+(first===null?'no tap':first+'s')+' • 4/10: '+(second===null?'no tap':second+'s'),'Movement: '+v[0]+' • Pulse: '+v[1]+' • Floating: '+v[2],'Discomfort: '+v[3]+' • '+v[4],$('notes').value.trim()];
  if(!manual&&((first===null)!==(v[0]==='None')))rows.push('Check movement rating against tap');
  if(v[3]==='Yes'){rest=Infinity;rows.push('Session ended for discomfort')}
- $('result').value=rows.filter(Boolean).join('\n');document.querySelector('#review details').open=false;show('review');if(rest===Infinity)$('message').textContent='Stop listening and rest. Do not repeat today.'
+ $('result').value=rows.filter(Boolean).join('\n');document.querySelector('#review details').open=false;$('consent').checked=false;$('github').disabled=true;show('review');if(rest===Infinity)$('message').textContent='Stop listening and rest. Do not repeat today.'
 };
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').value);$('message').textContent='Copied. Paste into your conversation.'}catch{$('result').select();$('message').textContent='Select the text above and choose Copy.'}};
 $('share').onclick=async()=>{if(!navigator.share)return $('copy').click();try{await navigator.share({text:$('result').value})}catch(e){if(e.name!=='AbortError')$('copy').click()}};
 if(!navigator.share){$('share').hidden=true;$('copy').className='primary'}
 function openIssue(){
  const report=$('result').value;
- const url=new URL('https://github.com/luvwrld999/AETHER/issues/new');
+ const url=new URL('https://github.com/luvwrld999/aether-listen/issues/new');
  url.searchParams.set('title','[Listening] '+report.split('\n')[0].slice(0,70));
  url.searchParams.set('body','~~~text\n'+report.replaceAll('~','∼')+'\n~~~');
  window.open(url.href,'_blank','noopener,noreferrer')
 }
-$('github').onclick=openIssue;
+$('consent').onchange=()=>{$('github').disabled=!$('consent').checked};$('github').onclick=openIssue;
 $('edit').onclick=()=>show('form');
 $('again').onclick=()=>{$('form').reset();$('track').selectedIndex=0;$('result').value='';show('home');if(rest===Infinity){$('play').disabled=true;$('left').disabled=$('right').disabled=true;$('message').textContent='Session ended. Please rest.'}};
 </script></html>
