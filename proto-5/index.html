@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>ÆTHER · Proto 05 · Listening pilot</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--ink:#f7f6ff;--faint:#c2c6d9;--mint:#9df1d9;--line:#41475e;--lilac:#cdbdff}
+body{margin:auto;max-width:510px;padding:22px 20px max(32px,env(safe-area-inset-bottom));background:#0b0e19;color:var(--ink);font:16px/1.43 system-ui,sans-serif}
+header,.row,.eyebrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-weight:600;letter-spacing:.25em;margin-bottom:14px}
+small,.eyebrow{color:var(--mint);font-size:11px;font-weight:650;letter-spacing:.13em;text-transform:uppercase}
+h1{font:normal clamp(32px,9vw,42px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:12px 0}
+p{color:var(--faint);margin:10px 0 17px}
+a{color:var(--lilac);text-underline-offset:.22em}
+button,textarea,select{width:100%;border:1px solid var(--line);border-radius:15px;background:#1b2032;color:inherit;font:inherit;padding:14px;margin:6px 0}
+button{font-weight:600;cursor:pointer;touch-action:manipulation;min-height:50px}
+button:active{filter:brightness(.88)}button[disabled]{opacity:.55;cursor:default}
+.main{background:var(--lilac);color:#18142b;border:none;padding:17px}.minor{font-size:14px;color:var(--faint)}
+#art{position:relative;border-radius:21px;background:radial-gradient(ellipse 60% 74% at 50% 45%,#393265 0%,#1b1e39 70%,#171a2b);border:1px solid #353855;margin-bottom:20px;overflow:hidden}
+#art svg{width:100%;height:clamp(95px,19vh,171px);display:block}
+#art .eyebrow{padding:0 16px 14px;color:#e0dafe}
+.care{color:var(--mint);border-left:2px solid currentColor;padding-left:13px;font-size:15px}
+details{margin:10px 0}summary{padding:10px 0;cursor:pointer;color:var(--lilac)}#tracks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+fieldset{margin:20px 0;padding:0;border:0;min-width:0}
+legend{font-weight:600;padding:0;margin-bottom:9px}
+.opts{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(21%,80px),1fr))}
+.opts.many{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts label{display:flex;position:relative;cursor:pointer;touch-action:manipulation}
+.opts input{position:absolute;inset:0;opacity:0;height:100%;width:100%;margin:0;cursor:pointer}
+.opts span{display:grid;place-items:center;width:100%;text-align:center;font-size:clamp(13px,3.6vw,16px);min-height:49px;line-height:1.2;overflow-wrap:anywhere;background:#1b2032;border:1px solid var(--line);border-radius:12px;padding:9px 3px}
+.opts input:checked+span{background:var(--mint);color:#091821;border-color:transparent}
+:focus-visible,.opts input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}h1:focus{outline:none}
+textarea{resize:vertical}#report{font:15px/1.5 ui-monospace,monospace}
+#notice,#relief,#warning{color:#ffcd9b}#stop{background:#462131;color:#ffd9db;border-color:#904a63;position:sticky;bottom:12px}
+#live{padding-top:clamp(0px,9vh,90px)}#live button{min-height:68px;margin-top:14px}
+#tap:disabled{background:var(--mint);opacity:1}#warncheck{display:flex;gap:9px;font-weight:550;align-items:center;padding:9px 0}
+#consent{width:23px;height:23px;flex-shrink:0}
+@media(max-height:540px){#live{padding-top:0}#live button{min-height:52px;margin-top:5px}header{margin-bottom:4px}body{padding-top:10px}}
+</style>
+</head>
+<body>
+<header>ÆTHER <small>Proto 05 &nbsp;·&nbsp; Pilot</small></header>
+<main>
+<section id="home">
+<div id="art"><svg viewBox="0 0 408 165" aria-hidden="true" id="orb"></svg><div class="eyebrow"><span>Headphones</span><span>One trial &nbsp; / &nbsp; 30 s</span></div></div>
+<h1>What do you feel?</h1>
+<p>Listen once. Tap only if you feel yourself moving while sitting still. Hearing the sound change is different. It’s fine to feel nothing.</p>
+<p class="care">Sit with support, eyes open. Keep volume low and the screen on. Stop at once for dizziness, nausea or any discomfort. Never listen while driving.</p>
+<button class="main" id="play">Start a random trial</button>
+<div id="status" role="status"></div>
+<p class="minor">No sign-in to listen. You decide whether to share. Your ratings stay on this page until you do.</p>
+<details id="choose"><summary>Choose a track or rate a download</summary>
+<p class="minor">Chosen tracks and download ratings are marked separately.</p><div id="tracks"></div>
+<button id="manual">Rate a Proto #5 download</button></details>
+</section>
+<section id="live" hidden>
+<div class="eyebrow">Listening &nbsp; / &nbsp; 30 s</div>
+<h1>Stay seated.</h1>
+<p>Tap once if you feel your own body move. If only the sound moves, leave the button untouched.</p>
+<button id="tap" class="main">I feel myself moving</button>
+<p>Stop immediately for any discomfort.</p><button id="stop">■ &nbsp; Stop now</button>
+</section>
+<form id="bodyForm" hidden>
+<div class="eyebrow">Your experience &nbsp; / &nbsp; 1 of 2</div>
+<h1>How did it feel?</h1>
+<p id="why"></p>
+<label id="pick" hidden>Which download?<select id="track"><option value="">Select track</option></select></label>
+<div id="bodyQs"></div>
+<p id="relief" role="status" hidden>End the session and rest. Don’t listen again today. You can close this page without reporting.</p>
+<button class="main">Continue</button>
+</form>
+<form id="soundForm" hidden>
+<div class="eyebrow">Your experience &nbsp; / &nbsp; 2 of 2</div>
+<h1>What did you hear?</h1><div id="soundQs"></div>
+<label>Notes (optional)<textarea id="notes" rows="2" maxlength="180" placeholder="Leave out names and personal details."></textarea></label>
+<button class="main">Review feedback</button><button type="button" id="back">Back</button>
+</form>
+<section id="review" hidden>
+<h1>Review feedback</h1>
+<p id="warning" hidden>End the session and rest. Don’t repeat today.</p>
+<p>Share with the person who sent you the link, or copy your answers. Nothing is sent automatically.</p>
+<textarea id="report" aria-label="Feedback preview" readonly rows="10"></textarea>
+<button id="share" class="main">Share feedback</button><button id="copy">Copy feedback</button>
+<details id="public"><summary>Send to GitHub · Public</summary>
+<p>Anyone can read your GitHub username, notes, ratings and discomfort response. Opening a draft puts your answers in a GitHub URL and browser history. Remove personal details. Sign in and submit on GitHub only if you agree.</p>
+<label id="warncheck"><input type="checkbox" id="consent">I understand that my report will be public.</label>
+<button id="issue" disabled>Open public issue draft ↗</button></details>
+<div class="row"><button id="edit">Edit</button><button id="done">Finish</button></div>
+</section>
+<section id="end" hidden><h1>Trial finished.</h1><p>Your answers have been cleared from this page. Rest now. You can close this tab.</p></section>
+<p role="status" id="notice"></p>
+</main>
+<script>
+const RATE = 24000, LENGTH = 30, N = RATE * LENGTH;
+const tracks = ['Iris', 'Flint', 'Cedar', 'Pearl'];
+
+// Same contour and gains as probe5.py. Octaves share one integrated base phase.
+function render(index) {
+  if (!Number.isInteger(index) || index<0 || index>=4) throw Error('Unknown condition');
+  const steps = index===1 || index===3, reverse = index===1 || index===2;
+  const {sin,cos,PI,min,max,floor,sqrt} = Math;
+  const x = new Float32Array(N);
+  let cycles=0, energy=0;
+  for (let i=0;i<N;i++) {
+    const t=(i+.5)/RATE, pos=1.2*t, q=floor(pos+.5);
+    const pitch=steps ? q-.5*cos(PI*max(0,min(1,(pos-q)/.12+.5))) : pos;
+    const u=pitch/12, octave=floor(u);
+    cycles+=400*2**u;
+    let phase=cycles*(2*PI/RATE)*2**(-2-octave), value=0;
+    for(let j=-2;j<2;j++){
+      const w=cos((j+u-octave)*PI/4);
+      value+=w*w*sin(phase);
+      phase*=2;
+    }
+    const k=reverse?N-1-i:i;
+    x[k]=value*sin(PI/2*min(1,2*t,2*(LENGTH-t)))**2;
+    energy+=x[k]*x[k];
+  }
+  const gain=10**(-30/20)/sqrt(energy/N);
+  for(let i=0;i<N;i++){
+    x[i]*=gain;
+    if(!Number.isFinite(x[i])||Math.abs(x[i])>.10) throw Error('Level check failed');
+  }
+  return x;
+}
+// End of signal model
+const $=id=>document.getElementById(id);
+const panels=['home','live','bodyForm','soundForm','review','end'];
+function show(id){
+  for(const name of panels) $(name).hidden=name!==id;
+  $('notice').textContent='';
+  window.scrollTo(0,0);
+  const h=$(id).querySelector('h1');
+  h.tabIndex=-1;h.focus({preventScroll:true});
+}
+for(let n=0;n<60;n++){
+  const u=n/60, color='hsl('+(163+106*u)+',85%,77%)';
+  const a=2*Math.PI*u, tilt=.55*Math.sin(a), rx=98+42*Math.cos(a);
+  const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  for(const [k,v] of Object.entries({cx:204+26*Math.sin(a),cy:82,rx,ry:40+12*Math.sin(a),transform:'rotate('+(tilt*35)+' 204 82)',fill:'none',stroke:color,opacity:.58,'stroke-width':1.15}))ring.setAttribute(k,v);
+  $('orb').append(ring);
+}
+const body=[
+ ['comfort','Any discomfort?','No','Yes'],
+ ['move','Strongest feeling of body motion','None','Mild','Clear','Strong'],
+ ['dir','Which way did you feel yourself move?','Up','Down','Sideways','Forward','Back','Mixed','Unsure'],
+ ['length','About how long did it last?','Under 5 s','5–15 s','Over 15 s','Unsure'],
+ ['miss','Did you miss the movement button?','Yes','Unsure'],
+ ['float','Feeling of floating','None','Mild','Clear','Strong'],
+ ['urge','Urge to move voluntarily?','No','Yes','Unsure']
+];
+const sound=[
+ ['pitch','The pitch seemed to go…','Up','Down','Both','Unsure'],
+ ['texture','How did the pitch change?','Smoothly','In steps','Unsure'],
+ ['level','Volume','Quiet','OK','Too loud'],
+ ['setup','Listening setup','Wired','Wireless','Speaker','Other'],
+ ['pause','Any interruption?','No','Yes'],
+ ['new','First time hearing any Proto #5 track?','Yes','No','Unsure']
+];
+function build(section,groups){
+  for(const [key,title,...opts] of groups){
+    const tags=opts.map(v=>'<label><input required type="radio" name="'+key+'" value="'+v+'"><span>'+v+'</span></label>').join('');
+    $(section).insertAdjacentHTML('beforeend','<fieldset id="f-'+key+'"><legend>'+title+'</legend><div class="opts '+(opts.length>4?'many':'')+'">'+tags+'</div></fieldset>');
+  }
+}
+build('bodyQs',body); build('soundQs',sound);
+let ctx,source,gain,startAt=0,busy=false,finished=false,selection=-1,mode='',outcome='',seconds=null,tap=null,estimated=null;
+const val=key=>document.querySelector('input[name="'+key+'"]:checked')?.value;
+function visible(key,on){
+  const group=$('f-'+key);
+  group.hidden=group.disabled=!on;
+}
+function fields(){
+  const moved=!!val('move')&&val('move')!=='None';
+  visible('dir',moved);visible('length',moved);
+  visible('miss',moved&&tap===null&&mode!=='Manual');
+  $('relief').hidden=val('comfort')!=='Yes';
+}
+$('bodyForm').onchange=fields;
+function getTime(){return Math.min(LENGTH,Math.max(0,ctx.currentTime-startAt))}
+function stop(why){
+  if(!source)return;
+  const s=source, g=gain, a=ctx;
+  source=null;finished=true;outcome=why;
+  seconds=why==='Complete'?LENGTH:getTime();
+  s.onended=null;a.onstatechange=null;
+  const dispose=()=>{s.disconnect();g.disconnect();a.close().catch(()=>{})};
+  if(why==='Complete'||a.state!=='running')dispose();
+  else{
+    const t=a.currentTime;
+    g.gain.setValueAtTime(1,t);g.gain.linearRampToValueAtTime(0,t+.02);
+    s.stop(t+.025);setTimeout(dispose,75);
+  }
+  $('why').textContent=why+' · '+seconds.toFixed(1)+' s played. '+(why==='Complete'?'Zero is a useful answer.':'Stay seated and rest. Feedback is optional.');
+  fields();show('bodyForm');
+}
+$('tap').onclick=()=>{
+  if(!source||tap!==null||ctx.currentTime<startAt)return;
+  tap=getTime();
+  // Optional estimate only. Keep raw audio-clock time for the main analysis.
+  try{
+    const stamp=ctx.getOutputTimestamp();
+    const age=(performance.now()-stamp.performanceTime)/1000;
+    const value=stamp.contextTime+age-startAt;
+    if(stamp.performanceTime>0&&age>=0&&age<.25&&value>=0&&value<=tap+.05&&value<=LENGTH)estimated=value;
+  }catch{}
+  $('tap').disabled=true;$('tap').textContent='Movement recorded';
+};
+$('stop').onclick=()=>stop('Stopped early');
+window.addEventListener('pagehide',()=>stop('Interrupted'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('Interrupted')});
+async function listen(index){
+  if(busy||source||finished||$('home').hidden)return;
+  busy=true;
+  const buttons=$('home').querySelectorAll('button');
+  buttons.forEach(e=>e.disabled=true);
+  $('status').textContent='Preparing audio…';
+  try{
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    await ctx.resume();
+    if(document.hidden||ctx.state!=='running')throw Error('Interrupted');
+    selection=index===null?Math.floor(Math.random()*4):index;
+    mode=index===null?'Random':'Named';
+    const samples=render(selection);
+    const buffer=ctx.createBuffer(2,N,RATE);
+    buffer.copyToChannel(samples,0);buffer.copyToChannel(samples,1);
+    source=ctx.createBufferSource();source.buffer=buffer;
+    gain=ctx.createGain();source.connect(gain);gain.connect(ctx.destination);
+    source.onended=()=>stop('Complete');
+    ctx.onstatechange=()=>{if(source&&ctx.state!=='running')stop('Interrupted')};
+    startAt=ctx.currentTime;
+    source.start(startAt);show('live');
+    $('status').textContent='';
+  }catch{
+    if(source){source.onended=null;source.disconnect();source=null}
+    if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});
+    $('status').textContent='Could not play. Keep the page open and try again in Safari or Chrome.';
+    buttons.forEach(e=>e.disabled=false);
+  }finally{busy=false}
+}
+$('play').onclick=()=>listen(null);
+tracks.forEach((name,i)=>{
+  const el=document.createElement('button');
+  el.textContent=name;el.onclick=()=>listen(i);$('tracks').append(el);
+  $('track').add(new Option(name,String(i)));
+  if(location.hash.slice(1).toLowerCase()===name.toLowerCase())$('choose').open=true;
+});
+$('manual').onclick=()=>{
+  if(busy||source||finished)return;
+  mode='Manual';outcome='Download';finished=true;$('track').required=true;$('pick').hidden=false;
+  $('why').textContent='Choose the file you heard. This report has no timed tap.';fields();show('bodyForm');
+};
+$('bodyForm').onsubmit=e=>{
+  e.preventDefault();
+  if(mode==='Manual')selection=Number($('track').value);
+  show('soundForm');
+};
+$('soundForm').onsubmit=e=>{
+  e.preventDefault();
+  const moved=val('move')!=='None',manual=mode==='Manual';
+  const risk=val('comfort')==='Yes'||val('level')==='Too loud';
+  const rows=['ÆTHER P5.0 · '+tracks[selection]+' · '+mode,
+    outcome+(manual?'':' · '+seconds.toFixed(1)+' s played')+' · First listen '+val('new'),
+    manual?'Timing unavailable':(tap===null?'No tap'+(moved?' · Missed tap '+val('miss'):''):'Tap '+tap.toFixed(3)+' s · Output estimate '+(estimated===null?'unavailable':estimated.toFixed(3)+' s')),
+    'Motion '+val('move')+(moved?' · '+val('dir')+' · '+val('length'):''),
+    'Floating '+val('float')+' · Urge '+val('urge'),
+    'Pitch '+val('pitch')+' · '+val('texture'),
+    'Discomfort '+val('comfort')+' · Level '+val('level'),
+    'Setup '+val('setup')+' · Interruption '+val('pause')];
+  if(!manual&&tap!==null&&!moved)rows.push('Tap with zero motion rating');
+  if(risk)rows.push('Comfort flag');
+  const note=$('notes').value.trim().replace(/\s+/g,' ');
+  if(note)rows.push('Note — '+note);
+  $('report').value=rows.join('\n');
+  $('warning').hidden=!risk;
+  $('public').open=false;$('consent').checked=false;$('issue').disabled=true;
+  show('review');
+};
+$('back').onclick=$('edit').onclick=()=>{fields();show('bodyForm')};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('report').value);$('notice').textContent='Copied. Paste it into a message.'}
+  catch{$('report').select();$('notice').textContent='Select the report above and choose Copy.'}
+};
+$('share').onclick=async()=>{
+  try{await navigator.share({text:$('report').value})}
+  catch(e){if(e.name!=='AbortError')$('copy').click()}
+};
+if(!navigator.share){$('share').hidden=true;$('copy').className='main'}
+$('consent').onchange=()=>{$('issue').disabled=!$('consent').checked};
+$('issue').onclick=()=>{
+  if(!$('consent').checked||$('review').hidden)return;
+  const url=new URL('https://github.com/luvwrld999/aether-listen/issues/new');
+  url.searchParams.set('title','[Listening] ÆTHER P5.0 · '+tracks[selection]);
+  url.searchParams.set('body','~~~text\n'+$('report').value.replaceAll('~','∼')+'\n~~~');
+  window.open(url.href,'_blank','noopener,noreferrer');
+};
+$('done').onclick=()=>{
+  $('report').value='';$('consent').checked=false;$('issue').disabled=true;
+  $('bodyForm').reset();$('soundForm').reset();tap=estimated=seconds=null;selection=-1;
+  show('end');
+};
+</script>
+</body>
+</html>
